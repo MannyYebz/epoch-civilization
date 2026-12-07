@@ -111,4 +111,4 @@ All four test suites passed after the observer update (19 tests across history, 
 - Save format 7 retains wars and territorial ownership and supports older saves. Pre-start emergence settings remain locked after starting; no intervention controls were added.
 - Historical references and model limitations are recorded in SOURCES.md.
 - Validation: all 32 tests across six suites passed, including war outcomes, casualty accounting, conquest conservation, naming uniqueness, save replay, setup locks, resident turnover and simulated UI navigation. Browser visual QA remains unavailable.
-- Publication pending.
+- Published privately successfully: application commit `f327d7b`, Site version 6.
