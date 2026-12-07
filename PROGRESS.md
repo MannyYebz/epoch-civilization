@@ -12,10 +12,10 @@ Updated: December 7, 2026.
 
 ## Completed foundations
 
-- Civilization sandbox with five societies, adjustable climate, resources, cooperation, innovation, fertility, and investment.
+- Five-society civilization simulation with climate, resources, cooperation, innovation, fertility, and investment. Earlier live-adjustment controls have now been removed in favor of observation-only play.
 - Demographic simulation with ten age cohorts, births, mortality, working-age population, food shortages, and life expectancy estimates.
 - Economic simulation with output, productive capital, investment, depreciation, food capacity, and environmental pressure.
-- Pause/play, variable speed, time jumps, scenario presets, rainfall, outbreaks, and discovery interventions.
+- Pause/play, variable speed, time jumps, rainfall, outbreaks, and discoveries. Earlier scenario-switching and intervention buttons have now been removed.
 - Population chart, historical event log, and local browser save/load.
 - Initial simulator and resident-life update were published privately and pushed to GitHub.
 
@@ -31,7 +31,7 @@ Updated: December 7, 2026.
 
 ## Latest Earth and history update
 
-Implemented in source; final verification and publication are being completed.
+The Earth/history update was published successfully on December 7, 2026 (application commit `6f506d3`).
 
 - Real Earth coastlines from the public-domain Natural Earth dataset, bundled locally for offline use.
 - Larger 1600 × 800 canvas, responsive layout, map dragging, zoom controls, keyboard navigation, fit-to-Earth, and fullscreen expansion.
@@ -43,8 +43,22 @@ Implemented in source; final verification and publication are being completed.
 - Per-society discovery dates and research progress; later starts inherit earlier knowledge.
 - Discoveries affect food, productivity, health capacity, and research.
 - Historical reference dates are separate from simulated discovery dates.
-- Save version 4 preserves the new calendar and discoveries; versions 2 and 3 migrate with resident ages preserved.
+- Save version 5 preserves autonomous world state, calendar, and discoveries; earlier save versions 2–4 remain supported, with resident ages preserved.
 - `SOURCES.md` documents data provenance, historical sources, calendar rules, and modeling assumptions.
+
+## Observation-only update
+
+Implemented; final verification and publication are being completed.
+
+- No condition sliders, live scenario switches, forced outbreaks, rainfall buttons, or instant-discovery controls.
+- Removed the engine's player-intervention method and research boost function.
+- Read-only condition meters explain what is happening in the world.
+- Initial conditions vary by seed; climate cycles, resource availability, cooperation, innovation, fertility, and investment evolve internally.
+- Rainfall and outbreaks arise autonomously, alongside existing conflict and harvest failures.
+- Starting-era selection creates a separate new world; it does not modify a running world.
+- Pause, viewing speed, map navigation, and resident inspection affect observation only.
+- Annual history recording is independent of playback batching. Tests compare one 100-year advance with 100 single-year advances.
+- Save/load retains random state, preventing replay from rerolling future outcomes.
 
 ## Validation
 
@@ -52,6 +66,7 @@ Implemented in source; final verification and publication are being completed.
 - Resident tests cover family relationships, age and occupation, happiness, outbreaks, and 2,000 years of generation turnover.
 - A simulated DOM interaction test covers map and society navigation, family selection, time controls, save/load, zoom controls, and the milestone catalog.
 - JavaScript syntax and local script/stylesheet references are checked.
+- Observer-mode tests cover the absence of intervention controls, autonomous condition changes, natural events, playback invariance, and deterministic save replay.
 - Full browser visual verification is unavailable in this session; the simulated DOM test is not a substitute for visual browser QA.
 
 ## Known limitations / future work

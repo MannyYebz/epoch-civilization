@@ -47,7 +47,6 @@ const Discoveries={catalog,
  cost(c){const next=this.next(c);if(!next)return 1;const i=catalog.indexOf(next);return Math.max(20,next.year-(catalog[i-1]?.year??next.year-100));},
  effects(c){const result={Food:1,Production:1,Health:0,Research:1};for(const d of catalog)if(c.discoveries[d.id])result[d.kind]+=d.bonus;return result;},
  gain(w,c,amount=1){if(c.pop<=0)return;const next=this.next(c);if(!next)return;const effects=this.effects(c);const rate=(w.conditions.innovation/50)*(.6+w.conditions.cooperation/100)*Math.max(.2,Math.min(1.2,c.food))*effects.Research;c.research+=amount*rate;if(c.research>=this.cost(c)){c.research-=this.cost(c);c.discoveries[next.id]={year:w.year,inherited:false};this.update(c);w.log(c.name+' discovers '+next.name+'.');}},
- spark(w){for(const c of w.civs)if(c.pop>0){const d=this.next(c);if(!d)continue;c.research+=this.cost(c)*.25;this.gain(w,c,0)}},
  validate(w){const ids=new Set(catalog.map(d=>d.id));for(const c of w.civs){if(!c.discoveries||!Number.isFinite(c.research)||c.research<0)throw Error('Invalid research');for(const [id,v]of Object.entries(c.discoveries))if(!ids.has(id)||!Number.isFinite(v.year)||typeof v.inherited!=='boolean')throw Error('Invalid discovery');}}
 };
 root.Calendar=Calendar;root.Discoveries=Discoveries;if(typeof module!=='undefined')module.exports={Calendar,Discoveries};

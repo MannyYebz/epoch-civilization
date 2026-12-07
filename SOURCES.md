@@ -38,3 +38,7 @@ Additional modern references:
 - Science History Institute, penicillin: https://www.sciencehistory.org/education/scientific-biographies/alexander-fleming/
 - Computer History Museum, ENIAC: https://www.computerhistory.org/timeline/1946/
 - NASA, Sputnik: https://www.nasa.gov/history/dawn-of-the-space-age/
+
+## Observer mode
+
+Current saves use version 5; versions 2–4 remain readable. The observer interface exposes no live condition controls or event triggers. Seeded initial conditions evolve through illustrative climate cycles and feedback rules; crises arise internally. Playback speed changes annual-step batching only. Both random state and resident records persist across saves, so replay follows the same future.
