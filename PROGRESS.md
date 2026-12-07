@@ -112,3 +112,11 @@ All four test suites passed after the observer update (19 tests across history, 
 - Historical references and model limitations are recorded in SOURCES.md.
 - Validation: all 32 tests across six suites passed, including war outcomes, casualty accounting, conquest conservation, naming uniqueness, save replay, setup locks, resident turnover and simulated UI navigation. Browser visual QA remains unavailable.
 - Published privately successfully: application commit `f327d7b`, Site version 6.
+
+## Observatory interface cleanup
+
+The year, population, map, and civilization list now lead the main view. Setup becomes a read-only summary when time starts. A single Advance control covers one year through a millennium. Economic measures, environmental conditions, and discoveries open on demand. The conflict report appears after the first war.
+
+Removed repeated observer instructions, decorative labels, and generic resident descriptions. Profiles emphasize occupation, family links, life events, and the factors currently affecting happiness. Map markers scale for phone screens, and names appear where they fit. Expanded milestones stay open during playback.
+
+All six test suites passed. Headless Chrome rendered both desktop and phone layouts and verified time advancement, setup locking, milestone expansion, save/load, household selection, and relative navigation.

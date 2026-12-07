@@ -1,3 +1,46 @@
-function renderDiscoveries(){const index=Number(document.getElementById('discoveryCiv').value)||0,c=world.civs[index],next=Discoveries.next(c),count=Object.keys(c.discoveries).length;document.getElementById('discoveryCount').textContent=`${count} / ${Discoveries.catalog.length} milestones`;document.getElementById('researchNext').textContent=next?`Researching ${next.name} · ${Math.min(100,Math.floor(c.research/Discoveries.cost(c)*100))}%`:'All milestones in this collection discovered';const list=document.getElementById('milestoneList');list.replaceChildren();for(const d of Discoveries.catalog){const known=c.discoveries[d.id],card=document.createElement('details');card.className='milestone '+(known?'known':next?.id===d.id?'researching':'locked');const title=document.createElement('summary');title.textContent=(known?'✓ ':next?.id===d.id?'◉ ':'○ ')+d.name;card.append(title);const status=document.createElement('p');status.textContent=known?(known.inherited?'Inherited at start · ':'Discovered · ')+Calendar.format(known.year):next?.id===d.id?'Research in progress':'Not yet discovered';card.append(status);const info=document.createElement('p');info.textContent=`Historical reference: approximately ${Calendar.format(d.year)}. ${d.note}`;card.append(info);const effect=document.createElement('p');effect.textContent=`Game effect: +${Math.round(d.bonus*100)}% ${d.kind.toLowerCase()}${d.kind==='Health'?' capacity':''}.`;card.append(effect);const a=document.createElement('a');a.href=d.source;a.target='_blank';a.rel='noopener noreferrer';a.textContent='Historical reference';card.append(a);list.append(card)}}
-const discoverySelect=document.getElementById('discoveryCiv');discoverySelect.onchange=renderDiscoveries;
-document.getElementById('yearStep').onclick=()=>{pause();world.tick(1);document.getElementById('status').textContent='Advanced 1 year';render()};document.getElementById('millennium').onclick=()=>{pause();world.tick(1000);document.getElementById('status').textContent='Advanced 1,000 years';render()};setupEarthMap();renderDiscoveries();
+// Keep the user's open entries and keyboard focus while years advance.
+const milestoneRows = Discoveries.catalog.map(discovery => {
+  const card = document.createElement('details');
+  const title = document.createElement('summary');
+  const status = document.createElement('p');
+  const reference = document.createElement('p');
+  reference.textContent = 'Around ' + date(discovery.year) + ' · ' + discovery.note;
+  const effect = document.createElement('p');
+  effect.textContent = '+' + Math.round(discovery.bonus * 100) + '% ' + discovery.kind.toLowerCase();
+  const source = document.createElement('a');
+  source.href = discovery.source;
+  source.target = '_blank';
+  source.rel = 'noopener noreferrer';
+  source.textContent = 'Historical source';
+  card.append(title, status, reference, effect, source);
+  $('milestoneList').append(card);
+  return { discovery, card, title, status };
+});
+
+function renderDiscoveries() {
+  const civilization = world.civs[Number($('discoveryCiv').value) || 0];
+  const next = Discoveries.next(civilization);
+  const count = Object.keys(civilization.discoveries).length;
+  $('discoveryCount').textContent = count + ' of ' + milestoneRows.length + ' known';
+  if (!civilization.pop) {
+    $('researchNext').textContent = 'Archived discoveries';
+  } else if (next) {
+    const progress = Math.min(100, Math.floor(civilization.research / Discoveries.cost(civilization) * 100));
+    $('researchNext').textContent = 'Researching ' + next.name + ' · ' + progress + '%';
+  } else {
+    $('researchNext').textContent = 'All milestones discovered';
+  }
+  for (const { discovery, card, title, status } of milestoneRows) {
+    const known = civilization.discoveries[discovery.id];
+    const researching = civilization.pop > 0 && next === discovery;
+    const state = known ? 'known' : researching ? 'researching' : 'locked';
+    card.className = 'milestone ' + state;
+    title.textContent = (known ? '✓ ' : '') + discovery.name;
+    status.textContent = known
+      ? (known.inherited ? 'Inherited · ' : 'Discovered · ') + date(known.year)
+      : researching ? 'Research in progress' : 'Undiscovered';
+  }
+}
+$('discoveryCiv').onchange = renderDiscoveries;
+setupEarthMap();
+renderDiscoveries();
