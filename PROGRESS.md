@@ -12,7 +12,7 @@ Updated: December 7, 2026.
 
 ## Completed foundations
 
-- Five-society civilization simulation with climate, resources, cooperation, innovation, fertility, and investment. Earlier live-adjustment controls have now been removed in favor of observation-only play.
+- Civilization simulation, beginning with five seed societies, with climate, resources, cooperation, innovation, fertility, and investment. Earlier live-adjustment controls have now been removed in favor of observation-only play.
 - Demographic simulation with ten age cohorts, births, mortality, working-age population, food shortages, and life expectancy estimates.
 - Economic simulation with output, productive capital, investment, depreciation, food capacity, and environmental pressure.
 - Pause/play, variable speed, time jumps, rainfall, outbreaks, and discoveries. Earlier scenario-switching and intervention buttons have now been removed.
@@ -35,7 +35,7 @@ The Earth/history update was published successfully on December 7, 2026 (applica
 
 - Real Earth coastlines from the public-domain Natural Earth dataset, bundled locally for offline use.
 - Larger 1600 × 800 canvas, responsive layout, map dragging, zoom controls, keyboard navigation, fit-to-Earth, and fullscreen expansion.
-- Five fictional regional societies anchored to the Nile, Mesopotamia, Indus, Yellow River, and Mesoamerica.
+- Five initial fictional regional societies anchored to the Nile, Mesopotamia, Indus, Yellow River, and Mesoamerica.
 - Annual simulation steps and a BCE/CE calendar with no displayed year zero.
 - Start scenarios: 800,000 BCE, 10,000 BCE, 3,500 BCE, 1 CE, 1500 CE, and 2026 CE.
 - One-year, decade, century, and millennium controls, plus selectable years per animation tick.
@@ -43,7 +43,7 @@ The Earth/history update was published successfully on December 7, 2026 (applica
 - Per-society discovery dates and research progress; later starts inherit earlier knowledge.
 - Discoveries affect food, productivity, health capacity, and research.
 - Historical reference dates are separate from simulated discovery dates.
-- Save version 5 preserves autonomous world state, calendar, and discoveries; earlier save versions 2–4 remain supported, with resident ages preserved.
+- Save version 6 preserves dynamic civilizations, the pre-run emergence setting, and the permanent started/locked state. Versions 2–5 remain supported; existing legacy runs load with setup locked.
 - `SOURCES.md` documents data provenance, historical sources, calendar rules, and modeling assumptions.
 
 ## Observation-only update
@@ -60,7 +60,25 @@ Published successfully on December 7, 2026. Application commit: `d5548a4`. Priva
 - Annual history recording is independent of playback batching. Tests compare one 100-year advance with 100 single-year advances.
 - Save/load retains random state, preventing replay from rerolling future outcomes.
 
+## Uncapped civilization emergence and locked setup
+
+Implementation and verification completed; publication is in progress.
+
+- No fixed maximum civilization count. The five initial societies are starting seeds, not a limit.
+- **New civilizations can emerge** is enabled by default and can be toggled only before the run begins.
+- Starting era is also a pre-run option. Pressing Start or advancing any amount of time permanently locks both options for that run.
+- Pausing, inspecting residents, and loading a started save cannot unlock setup. New world creates a separate unstarted history.
+- Interventions remain unavailable in every configuration.
+- New societies emerge autonomously when population, time since the last split, resource pressure, and cooperation permit.
+- Each split transfers population, age cohorts, productive capital, and sampled households; discoveries are carried forward. Population and capital are conserved across a split.
+- New societies receive persistent identities, names, colors, founding years, parent-society links, and land-based Earth locations.
+- Civilization counters, map markers, selectors, resident validation, and save/load support dynamic counts.
+- Family links remain navigable across societies, and a selected resident can be followed when their household moves.
+- Resident processing is grouped by society to reduce the cost of growing populations.
+
 ## Validation
+
+Latest update: all five test suites passed (26 tests), including 40-civilization save/load, autonomous emergence, conserved population/capital, pre-start toggling, permanent setup locks, and dynamic UI navigation. JavaScript parsing, script dependency order, and whitespace checks passed.
 
 All four test suites passed after the observer update (19 tests across history, residents, observer behavior, and simulated UI interactions). JavaScript syntax and Git whitespace checks passed.
 
@@ -78,5 +96,6 @@ All four test suites passed after the observer update (19 tests across history, 
 - Resident households are a persistent sample, not an agent for every citizen. New households enter the sample when the living sample becomes small.
 - Present-day coastlines are used in every era. Historical coastlines, human evolution, migration, and actual settlement dates are not modeled.
 - Regional populations are fictional starting values, including in the modern-year scenario.
-- Prices, trade flows, political institutions, and detailed wars remain future work.
+- Detailed migration routes, borders, prices, trade flows, political institutions, and detailed wars remain future work. Emergence uses a simplified settlement-splitting model.
+- There is no programmed civilization ceiling; large worlds still require more browser memory and processing time.
 - Resident archives grow during long runs; browser storage capacity may eventually limit local saves.

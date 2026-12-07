@@ -1,7 +1,7 @@
 (function(root){
 'use strict';
 // Astronomical years internally: 0 = 1 BCE, 1 = 1 CE. No displayed year zero.
-const Calendar={fromHistorical:y=>y<0?y+1:y,format:y=>y<=0?`${(1-y).toLocaleString('en')} BCE`:`${y} CE`};
+const Calendar={toHistorical:y=>y<=0?y-1:y,fromHistorical:y=>y<0?y+1:y,format:y=>y<=0?`${(1-y).toLocaleString('en')} BCE`:`${y} CE`};
 const source={flight:'https://www.nasa.gov/history/120-years-ago-the-first-powered-flight-at-kitty-hawk/',computing:'https://www.computerhistory.org/timeline/1946/',space:'https://www.nasa.gov/history/dawn-of-the-space-age/',penicillin:'https://www.sciencehistory.org/education/scientific-biographies/alexander-fleming/',origins:'https://humanorigins.si.edu/human-characteristics/tools-food',archery:'https://www.science.org/doi/10.1126/sciadv.add4675',pottery:'https://pubmed.ncbi.nlm.nih.gov/22745428/',farming:'https://humanorigins.si.edu/human-characteristics/humans-change-world',writing:'https://sites.utexas.edu/dsb/tokens/the-evolution-of-writing/',timeline:'https://web.engr.oregonstate.edu/~funkk/Courses/TGL/Resources/history_of_tech_v4.pdf',china:'https://afe.easia.columbia.edu/songdynasty-module/tech-gunpowder.html',modern:'https://designmuseum.nl/en/verdieping-item/timeline-development-of-technology/',vaccine:'https://www.gov.uk/government/publications/vaccination-timeline/vaccination-timeline-from-1796-to-present',web:'https://home.cern/science/computing/the-birth-of-the-web/short-history-web/'};
 // Dates are rounded reference markers, not claims that adoption happened everywhere at once.
 const rows=[

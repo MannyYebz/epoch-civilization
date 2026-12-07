@@ -41,4 +41,10 @@ Additional modern references:
 
 ## Observer mode
 
-Current saves use version 5; versions 2–4 remain readable. The observer interface exposes no live condition controls or event triggers. Seeded initial conditions evolve through illustrative climate cycles and feedback rules; crises arise internally. Playback speed changes annual-step batching only. Both random state and resident records persist across saves, so replay follows the same future.
+Current saves use version 6; versions 2–5 remain readable. Legacy saves load as already started, with setup locked. The observer interface exposes no live condition controls or event triggers. Seeded initial conditions evolve through illustrative climate cycles and feedback rules; crises arise internally. Playback speed changes annual-step batching only. Both random state and resident records persist across saves, so replay follows the same future.
+
+## Civilization emergence
+
+Five societies seed a new world. There is no maximum civilization count in the model. When enabled before the first advance, an autonomous settlement-splitting process creates new societies. Age cohorts, population, and capital are transferred from a parent; discoveries carry forward and sampled households can move. Candidate settlement coordinates are checked against the bundled Natural Earth land polygons. The cooldown, demographic thresholds, and emergence rates are game parameters, not historical claims. This does not model migration routes or political borders.
+
+The emergence setting and starting era become immutable when Start or any time advance begins a run. Pausing and loading started saves do not unlock them. Choosing New world creates a distinct, unstarted world. No in-run interventions are exposed.
