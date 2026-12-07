@@ -1,0 +1,40 @@
+# Earth map and historical references
+
+The bundled `dist/earth-data.js` contains rounded polygon coordinates from Natural Earth 1:110m land (127 features), downloaded from the project's public repository:
+https://github.com/nvkelso/natural-earth-vector/blob/master/geojson/ne_110m_land.geojson
+
+Natural Earth data is public domain:
+https://www.naturalearthdata.com/about/terms-of-use/
+
+This map uses present-day coastlines, without modern political borders. Fictional regional societies and their starting populations are game scenarios, not historical settlement reconstructions. Prehistoric coastlines, migration and human evolution are not modeled.
+
+## Milestones
+
+`dist/history.js` contains 32 selected milestones, each with a source URL. Archaeological dates are approximate evidence markers, not definitive first-invention dates. Technologies developed independently and spread at different times. The single ordered research path, uniform inherited starting knowledge, numerical effects, and research rates are game mechanics, not a universal historical sequence or calibrated forecasts.
+
+Sources include:
+
+- Smithsonian Human Origins, tools and food: https://humanorigins.si.edu/human-characteristics/tools-food
+- Smithsonian Human Origins, agriculture: https://humanorigins.si.edu/human-characteristics/humans-change-world
+- Metz et al., early archery: https://www.science.org/doi/10.1126/sciadv.add4675
+- Wu et al., early pottery: https://pubmed.ncbi.nlm.nih.gov/22745428/
+- Denise Schmandt-Besserat, writing: https://sites.utexas.edu/dsb/tokens/the-evolution-of-writing/
+- Oregon State engineering history outline: https://web.engr.oregonstate.edu/~funkk/Courses/TGL/Resources/history_of_tech_v4.pdf
+- Columbia University, gunpowder: https://afe.easia.columbia.edu/songdynasty-module/tech-gunpowder.html
+- Design Museum Den Bosch, industrial milestones: https://designmuseum.nl/en/verdieping-item/timeline-development-of-technology/
+- UKHSA, vaccination timeline: https://www.gov.uk/government/publications/vaccination-timeline/vaccination-timeline-from-1796-to-present
+- CERN, World Wide Web: https://home.cern/science/computing/the-birth-of-the-web/short-history-web/
+
+## Calendar and model
+
+Internal years use astronomical numbering (0 = 1 BCE, 1 = 1 CE), allowing ages and elapsed time to remain simple differences. Display never shows year zero. Saves from versions 2 and 3 shift all timestamps consistently to preserve displayed dates and ages. Annual steps convert decade mortality and capital depreciation to annual survival/retention rates. Age cohorts remain ten-year bins with approximate annual transfers; individual residents age exactly one year per annual step.
+
+Tests: `node --test tests/*.test.js`
+Local run: `python3 -m http.server 8765 --directory dist`
+
+Additional modern references:
+
+- NASA, powered flight: https://www.nasa.gov/history/120-years-ago-the-first-powered-flight-at-kitty-hawk/
+- Science History Institute, penicillin: https://www.sciencehistory.org/education/scientific-biographies/alexander-fleming/
+- Computer History Museum, ENIAC: https://www.computerhistory.org/timeline/1946/
+- NASA, Sputnik: https://www.nasa.gov/history/dawn-of-the-space-age/
