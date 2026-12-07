@@ -96,6 +96,19 @@ All four test suites passed after the observer update (19 tests across history, 
 - Resident households are a persistent sample, not an agent for every citizen. New households enter the sample when the living sample becomes small.
 - Present-day coastlines are used in every era. Historical coastlines, human evolution, migration, and actual settlement dates are not modeled.
 - Regional populations are fictional starting values, including in the modern-year scenario.
-- Detailed migration routes, borders, prices, trade flows, political institutions, and detailed wars remain future work. Emergence uses a simplified settlement-splitting model.
+- Detailed migration routes, borders, prices, trade flows, political institutions, diplomacy, and detailed battle tactics remain future work. Emergence uses a simplified settlement-splitting model.
 - There is no programmed civilization ceiling; large worlds still require more browser memory and processing time.
 - Resident archives grow during long runs; browser storage capacity may eventually limit local saves.
+
+## Autonomous wars and regional identities — December 7, 2026
+
+- Replaced anonymous random conflict losses with wars between nearby civilizations, driven by cooperation, food pressure, relative manpower, supplies and military discoveries.
+- Added casualties, damage to capital, defensive advantage, exhaustion, peace cooldowns, armistices and conquest. Wars resolve within 20 simulated years.
+- Conquest transfers surviving population, cohorts, productive assets and controlled settlements. Defeated civilizations remain in the archive; living households change rulers while retaining family links and life histories.
+- Residents can become conscripts; war exhaustion and recent conquest affect happiness.
+- Added active war lines, occupation markers, conflict history and conquered/independent status in society views.
+- Added unique, era-aware regional names based on historical cultures, cities and states, with explicit prehistoric and fictional successor labels. Finite historical name pools do not cap civilization counts.
+- Save format 7 retains wars and territorial ownership and supports older saves. Pre-start emergence settings remain locked after starting; no intervention controls were added.
+- Historical references and model limitations are recorded in SOURCES.md.
+- Validation: all 32 tests across six suites passed, including war outcomes, casualty accounting, conquest conservation, naming uniqueness, save replay, setup locks, resident turnover and simulated UI navigation. Browser visual QA remains unavailable.
+- Publication pending.

@@ -48,3 +48,15 @@ Current saves use version 6; versions 2–5 remain readable. Legacy saves load a
 Five societies seed a new world. There is no maximum civilization count in the model. When enabled before the first advance, an autonomous settlement-splitting process creates new societies. Age cohorts, population, and capital are transferred from a parent; discoveries carry forward and sampled households can move. Candidate settlement coordinates are checked against the bundled Natural Earth land polygons. The cooldown, demographic thresholds, and emergence rates are game parameters, not historical claims. This does not model migration routes or political borders.
 
 The emergence setting and starting era become immutable when Start or any time advance begins a run. Pausing and loading started saves do not unlock them. Choosing New world creates a distinct, unstarted world. No in-run interventions are exposed.
+
+## Regional names
+
+Historical names refer to archaeological cultures, cities, or states, not interchangeable modern nationalities. Eligibility dates are rounded precedents; the simulation does not reproduce actual borders or dynastic succession. Prehistoric names and numbered successor societies are explicitly fictional. Names are never reused within a run.
+
+- Egypt: [Egyptian Ministry of Tourism and Antiquities, Predynastic period](https://egymonuments.gov.eg/en/historical-periods/predynastic-period); [Cambridge chronology](https://assets.cambridge.org/97811087/44133/excerpt/9781108744133_excerpt.pdf).
+- Mesopotamia: [Getty, Mesopotamia](https://www.getty.edu/art/exhibitions/mesopotamia/explore.html).
+- Indus: [Harappa, reconstructing Harappan history](https://www.harappa.com/content/reconstructing-history-harappan-civilization).
+- China: [Metropolitan Museum, China 2000–1000 BCE](https://www.metmuseum.org/de/toah/ht/03/eac.html); [Columbia, early China chronology](https://video.afe.easia.columbia.edu/teaching-guides/early-china-to-600-bce-major-archeological-discoveries-viewing-guide/).
+- Mesoamerica: [American Museum of Natural History educator guide](https://www.amnh.org/content/download/58868/954278/file/hall-of-mexico-and-central-america-educator%27s-guide.pdf).
+
+War probabilities, strength coefficients, losses and peace thresholds are illustrative game mechanics, not historically calibrated estimates. Conflicts require settlements within 600 km and a sampled land route, unless both societies know sailing. Territorial markers represent controlled settlements rather than political boundary polygons.
