@@ -48,7 +48,7 @@ The Earth/history update was published successfully on December 7, 2026 (applica
 
 ## Observation-only update
 
-Implemented; final verification and publication are being completed.
+Published successfully on December 7, 2026. Application commit: `d5548a4`. Private Site deployment status: `succeeded`.
 
 - No condition sliders, live scenario switches, forced outbreaks, rainfall buttons, or instant-discovery controls.
 - Removed the engine's player-intervention method and research boost function.
@@ -61,6 +61,8 @@ Implemented; final verification and publication are being completed.
 - Save/load retains random state, preventing replay from rerolling future outcomes.
 
 ## Validation
+
+All four test suites passed after the observer update (19 tests across history, residents, observer behavior, and simulated UI interactions). JavaScript syntax and Git whitespace checks passed.
 
 - Automated tests cover annual demographic accounting, BCE/CE transition, milestone effects, research settings, old-save migration, save/load continuity, and deterministic simulation.
 - Resident tests cover family relationships, age and occupation, happiness, outbreaks, and 2,000 years of generation turnover.
