@@ -62,7 +62,7 @@ Published successfully on December 7, 2026. Application commit: `d5548a4`. Priva
 
 ## Uncapped civilization emergence and locked setup
 
-Implementation and verification completed; publication is in progress.
+Published successfully on December 7, 2026. Application commit: `438f6e1`. Private Site deployment status: `succeeded`.
 
 - No fixed maximum civilization count. The five initial societies are starting seeds, not a limit.
 - **New civilizations can emerge** is enabled by default and can be toggled only before the run begins.
