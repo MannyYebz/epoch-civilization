@@ -37,7 +37,7 @@ function renderDiscoveries() {
     card.className = 'milestone ' + state;
     title.textContent = (known ? '✓ ' : '') + discovery.name;
     status.textContent = known
-      ? (known.inherited ? 'Inherited · ' : 'Discovered · ') + date(known.year)
+      ? (known.inherited ? 'Inherited · ' : known.from !== undefined ? 'Adopted from ' + world.civs[known.from].name + ' · ' : 'Discovered · ') + date(known.year)
       : researching ? 'Research in progress' : 'Undiscovered';
   }
 }

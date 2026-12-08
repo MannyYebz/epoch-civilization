@@ -5,7 +5,8 @@ const surnames=['Reed','Vale','Moss','Brook','Stone','Ash','Field','Lake','Fern'
 const clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
 const indexes=new WeakMap();
 const People={
- index(w){const records=w.people.records;let cached=indexes.get(records);if(!cached||cached.size!==records.length){cached={size:records.length,byId:new Map(records.map(p=>[p.id,p])),children:new Map()};for(const p of records)for(const id of p.parents){if(!cached.children.has(id))cached.children.set(id,[]);cached.children.get(id).push(p)}indexes.set(records,cached)}return cached;},
+ // Records are append-only, so the index extends with new arrivals instead of rebuilding every year.
+ index(w){const records=w.people.records;let cached=indexes.get(records);if(!cached||cached.size>records.length){cached={size:0,byId:new Map(),children:new Map()};indexes.set(records,cached)}for(let i=cached.size;i<records.length;i++){const p=records[i];cached.byId.set(p.id,p);for(const id of p.parents){if(!cached.children.has(id))cached.children.set(id,[]);cached.children.get(id).push(p)}}cached.size=records.length;return cached;},
  ensure(w){if(w.people)return;w.people={rng:(w.seed^0x7abc1234)>>>0,next:1,records:[]};for(let i=0;i<w.civs.length;i++)if(w.civs[i].pop>0)for(let h=0;h<4;h++)this.household(w,i)},
  random(w){const s=w.people;s.rng=(Math.imul(s.rng,1664525)+1013904223)>>>0;return s.rng/4294967296},
  add(w,civ,age,family,parents=[],home=null){const s=w.people,id=s.next++;const p={id,civ,name:first[Math.floor(this.random(w)*first.length)]+' '+family,family,born:w.year-age,parents,partner:null,home:home??id,temperament:Math.round(this.random(w)*20-10)||0,talent:Math.floor(this.random(w)*6),died:null,cause:null,events:[{year:w.year,text:age?'Household entered the resident sample.':'Born into the household.'}]};s.records.push(p);return p},
@@ -22,7 +23,7 @@ const People={
  for(const p of living){const q=index.get(p.partner);if(!q||q.died!==null||p.id>q.id||this.age(w,p)<20||this.age(w,p)>45||this.age(w,q)>45)continue;const count=byCiv.get(p.civ).length;if(count>=120)continue;const food=clamp(w.civs[p.civ].food,0,1);const births=this.random(w)<((1+w.conditions.fertility*.065)/20)*food?1:0;for(let n=0;n<births;n++){const child=this.add(w,p.civ,0,p.family,[p.id,q.id],p.home);byCiv.get(p.civ).push(child);this.note(w,p,'Welcomed '+child.name+'.');this.note(w,q,'Welcomed '+child.name+'.')}}
  for(let i=0;i<w.civs.length;i++)if(w.civs[i].pop>0&&(byCiv.get(i)?.length||0)<12)this.household(w,i);
  },
- outbreak(w){this.ensure(w);for(const p of w.people.records)if(p.died===null&&this.random(w)<.35)this.kill(w,p,'outbreak')},
+ outbreak(w,rates=null){this.ensure(w);for(const p of w.people.records){if(p.died!==null)continue;const rate=rates?rates.get(p.civ)??0:.35;if(rate>0&&this.random(w)<rate)this.kill(w,p,'outbreak')}},
  validate(s,civCount=Infinity){if(!s||!Number.isInteger(s.next)||!Number.isFinite(s.rng)||!Array.isArray(s.records))throw Error('Invalid residents');const ids=new Set(s.records.map(p=>p.id));if(ids.size!==s.records.length)throw Error('Duplicate resident');for(const p of s.records){if(!Number.isInteger(p.id)||p.id>=s.next||!Number.isInteger(p.civ)||p.civ<0||p.civ>=civCount||typeof p.name!=='string'||!Number.isFinite(p.born)||!Number.isFinite(p.temperament)||!Number.isInteger(p.talent)||p.talent<0||p.talent>5||!Array.isArray(p.events)||!Array.isArray(p.parents)||p.parents.some(id=>!ids.has(id))||(p.partner!==null&&!ids.has(p.partner))||(p.died!==null&&!Number.isFinite(p.died)))throw Error('Invalid resident');}}
 };
 root.People=People;if(typeof module!=='undefined')module.exports=People;

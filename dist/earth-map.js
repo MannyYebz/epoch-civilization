@@ -10,6 +10,21 @@ const sites = world.civs.map(civ => {
   const [x, y] = screenPoint(civ.lon, civ.lat);
   return { civ, x, y };
 });
+// Peaceful contact routes: faint lines between trading partners.
+ctx.strokeStyle = 'rgba(214, 226, 196, 0.22)';
+ctx.lineWidth = 1 * unit;
+for (const [id, partners] of Object.entries(world.contacts?.links || {})) {
+  const a = sites[id];
+  for (const other of partners) {
+    const b = sites[other];
+    if (other < Number(id) || !a || !b || !a.civ.pop || !b.civ.pop || Contacts.hostile(a.civ, b.civ)) continue;
+    if (Math.abs(a.x - b.x) > cv.width * earthView.zoom / 2) continue;
+    ctx.beginPath();
+    ctx.moveTo(a.x, a.y);
+    ctx.lineTo(b.x, b.y);
+    ctx.stroke();
+  }
+}
 for (const war of world.wars) {
   if (war.end !== null) continue;
   const a = sites[war.attacker], b = sites[war.defender];
