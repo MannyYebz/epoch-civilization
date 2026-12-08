@@ -60,3 +60,11 @@ Historical names refer to archaeological cultures, cities, or states, not interc
 - Mesoamerica: [American Museum of Natural History educator guide](https://www.amnh.org/content/download/58868/954278/file/hall-of-mexico-and-central-america-educator%27s-guide.pdf).
 
 War probabilities, strength coefficients, losses and peace thresholds are illustrative game mechanics, not historically calibrated estimates. Conflicts require settlements within 600 km and a sampled land route, unless both societies know sailing. Territorial markers represent controlled settlements rather than political boundary polygons.
+
+## Contact, trade and diffusion
+
+- Societies are in contact when their nearest settlements fall within the shorter travel range of the pair: 600 km on foot, 900 km with the wheel, 1,500 km with sailing, 4,000 km with the compass, 6,000 km with steam and worldwide with flight. Overland links must cross land; sea links require both societies to know sailing.
+- Each society keeps up to six nearest reachable partners (links are mutual), refreshed every ten simulated years and stored in saves.
+- Peaceful partners raise productivity by up to about 25%, with diminishing returns and smaller weight for smaller partners. Societies at war with each other do not trade or share ideas.
+- A milestone already known by a partner is researched two to three times faster than an independent invention. Adoptions record the teaching society. This is an illustrative simplification of cultural diffusion, not a calibrated rate.
+- Outbreaks start in one society, weighted by population, and travel along contact routes with 75% chance per link and 30% lower severity per hop. Health milestones reduce severity. Isolated societies are spared.

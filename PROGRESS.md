@@ -5,8 +5,7 @@ Updated: December 7, 2026.
 ## Project and access
 
 - Local project: `/home/manny/Desktop/epoch-civilization`
-- Private GitHub repository: https://github.com/MannyYebz/epoch-civilization
-- Private hosted game: https://epoch-civilization-manny.radiantreplacement.chatgpt.site
+- Public GitHub repository: https://github.com/MannyYebz/epoch-civilization
 - Buildless HTML, CSS, and JavaScript. No dependency installation required.
 - Run locally: `python3 -m http.server 8765 --directory dist`, then open http://localhost:8765.
 
@@ -96,7 +95,7 @@ All four test suites passed after the observer update (19 tests across history, 
 - Resident households are a persistent sample, not an agent for every citizen. New households enter the sample when the living sample becomes small.
 - Present-day coastlines are used in every era. Historical coastlines, human evolution, migration, and actual settlement dates are not modeled.
 - Regional populations are fictional starting values, including in the modern-year scenario.
-- Detailed migration routes, borders, prices, trade flows, political institutions, diplomacy, and detailed battle tactics remain future work. Emergence uses a simplified settlement-splitting model.
+- Detailed migration routes, borders, prices, detailed trade goods, political institutions, diplomacy, and detailed battle tactics remain future work. Emergence uses a simplified settlement-splitting model.
 - There is no programmed civilization ceiling; large worlds still require more browser memory and processing time.
 - Resident archives grow during long runs; browser storage capacity may eventually limit local saves.
 
@@ -120,3 +119,14 @@ The year, population, map, and civilization list now lead the main view. Setup b
 Removed repeated observer instructions, decorative labels, and generic resident descriptions. Profiles emphasize occupation, family links, life events, and the factors currently affecting happiness. Map markers scale for phone screens, and names appear where they fit. Expanded milestones stay open during playback.
 
 All six test suites passed. Headless Chrome rendered both desktop and phone layouts and verified time advancement, setup locking, milestone expansion, save/load, household selection, and relative navigation.
+
+## Contact networks, trade, and idea diffusion — December 7, 2026
+
+- New `contact.js`: societies link to up to six nearest reachable partners. Reach grows with the wheel, sailing, the compass, steam, and flight; overland links must cross land.
+- Peaceful partners raise productivity (+4% at the periphery to roughly +18% at well-connected hubs in a 2,000-year test run). War cuts trade and idea flow between the warring pair.
+- Milestones known by a partner are adopted 2–3× faster than they are invented. The chronicle and discovery panel name the teaching society.
+- Outbreaks now begin in one society and spread along contact routes, losing strength with each hop, instead of striking every society at once. Health milestones reduce severity.
+- Map shows faint trade routes; society view lists trade partners and the output gain.
+- Contacts are stored in saves (format 7, no version bump); older saves rebuild them on load.
+- Performance: the resident index is now extended incrementally instead of rebuilt each birth. A 4,000-year run with 700–900 civilizations now takes 34–79 s instead of 210–307 s, and the resident test suite dropped from 70 s to 12 s.
+- Validation: 39 tests across seven suites pass (new `tests/contacts.test.js`). Headless Chrome rendered an 1,800-year world without script errors.
